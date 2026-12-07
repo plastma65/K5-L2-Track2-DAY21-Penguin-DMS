@@ -53,7 +53,7 @@ Flag duy nhất là `EVENT_DURATION` của `eyes_closed` ở frame 466–479 (14
 
 ## 7. Lượt after (exports/after)
 
-- Job 37 có hai track `face_state`: một track `manual` (136 keyframe) và một track `auto` (135 keyframe). Export gây lỗi `MULTIPLE_DRIVER`, nên đã xóa track `manual` và giữ track `auto`. Bản sao lưu cả hai track được lưu tại `work/job37_both_tracks_backup.json`.
+- Job 37 ban đầu có hai track `face_state`: `manual` (136 keyframe) và `auto` (135 keyframe), gây lỗi `MULTIPLE_DRIVER`. Hai track chỉ khác nhau ở một keyframe (frame 435). Đã giữ một track duy nhất là `auto`, và thêm keyframe 435 từ track `manual` vào, nên track cuối có 136 keyframe. Bản sao lưu cả hai track: `work/job37_both_tracks_backup.json`.
 - Export after: trạng thái 480 frame, event 2, `unknown` 2 (frame 188–193), 0 khác với before.
 - Landmark: 200 điểm, 4 mặt. So với before có 3 điểm thay đổi: mattrai điểm 14 trên ảnh LaPa chuyển `visibility_reason` từ `none` sang `pose` (cụm mattrai có thuộc tính lý do ở mức skeleton), và mattrai điểm 16, 20 trên ảnh `g03-c1_f00028.png` dịch dưới 1 px. Các điểm khác trùng với before.
 - Một skeleton mattrai bị trùng trên ảnh `g03-c1_f00028.png` do lưu đồng thời từ giao diện CVAT và từ script (lỗi `DUPLICATE_POINT_ID`, 8 điểm); đã xóa bản trùng, giữ bản có chỉnh tay. Bản sao lưu: `work/job38_with_duplicate_backup.json`.
