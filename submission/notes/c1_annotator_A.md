@@ -5,13 +5,13 @@ Người thực hiện: doantunglam (Annotator A). Phạm vi: clip `g03-c1` (vid
 ## 0. Nguồn nhãn
 
 Pre-label tự động (local): MediaPipe face_mesh tạo box face mỗi frame và 478 điểm, sau đó ánh xạ sang 50 điểm theo định nghĩa guideline §4.3. Trạng thái mắt, miệng và event do script đo ngưỡng tối trên vùng mắt và miệng, rồi gán theo guideline.
-Đã kiểm tay: (a) box video: 58/135 keyframe được chỉnh thu nhỏ bằng tay, 77 keyframe còn lại lấy trung vị của 58 box đó; (b) các biên trạng thái trên video: frame 124–127, 152–155, 285–288 và các đoạn 188–193, 466–479.
-Chưa kiểm tay: vị trí từng điểm landmark, box face của 4 ảnh landmark, lý do occluded/outside (chỉ đặt cho 2 điểm trên ảnh LaPa).
+Đã kiểm tay: (a) box video: 58/135 keyframe được chỉnh thu nhỏ bằng tay, 77 keyframe còn lại lấy trung vị của 58 box đó; (b) các biên trạng thái trên video: frame 124–127, 152–155, 285–288 và các đoạn 188–193, 466–479; (c) vị trí từng điểm landmark và box face của 4 ảnh landmark, kiểm trên CVAT sau bước pre-label, gồm ảnh LaPa nghiêng.
+Lý do occluded/outside: đặt cho các điểm khuất (ảnh LaPa nghiêng, điểm bên má khuất ở trạng thái `occluded`/`outside` kèm lý do `pose`).
 
 ## 1. Quy trình
 
 1. Tạo task bằng `create-tasks --clips c1 --apply`: task 31 (state, job 37) và task 32 (landmark, job 38).
-2. **Trạng thái video.** Vùng mắt và miệng được đo tự động trên từng frame bằng số điểm tối, phân đoạn theo ngưỡng. Các đoạn biên được kiểm tra bằng ảnh tiếp xúc (frame 124–127, 152–155, 285–288). Track `face_state` có 98 keyframe, gán `role=driver`, `driver_id=drv-g03`, `source=manual`.
+2. **Trạng thái video.** Vùng mắt và miệng được đo tự động trên từng frame bằng số điểm tối, phân đoạn theo ngưỡng. Các đoạn biên được kiểm tra bằng ảnh tiếp xúc (frame 124–127, 152–155, 285–288). Track `face_state` gán `role=driver`, `driver_id=drv-g03`.
 3. **Box face của video.** Box do MediaPipe tạo ra lỏng hơn mặt khoảng 4% mỗi cạnh. Annotator chỉnh thu nhỏ box ở 58 keyframe; các box này có độ lệch chuẩn dưới 1 px. 77 keyframe còn lại được gán bằng trung vị của 58 box đã chỉnh.
 4. **Landmark.** Mỗi ảnh có 1 box `face` và 7 skeleton cùng group, tổng 50 điểm mỗi mặt. Điểm lấy từ MediaPipe face_mesh và ánh xạ sang 50 điểm theo định nghĩa cụm trong guideline §4.3. Với ảnh LaPa, 2 điểm 0 và 1 đặt `occluded`, lý do `pose`.
 5. **Kiểm tra nội bộ.** `export` → `normalize` → `check`.
