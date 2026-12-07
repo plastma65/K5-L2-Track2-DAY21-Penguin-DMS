@@ -5,15 +5,15 @@ Người thực hiện: doantunglam (Annotator A). Phạm vi: clip `g03-c1` (vid
 ## 0. Nguồn nhãn
 
 Pre-label tự động (local): MediaPipe face_mesh tạo box face mỗi frame và 478 điểm, sau đó ánh xạ sang 50 điểm theo định nghĩa guideline §4.3. Trạng thái mắt, miệng và event do script đo ngưỡng tối trên vùng mắt và miệng, rồi gán theo guideline.
-Đã kiểm tay: (a) box video: 58/135 keyframe được chỉnh thu nhỏ bằng tay, 77 keyframe còn lại lấy trung vị của 58 box đó; (b) các biên trạng thái trên video: frame 124–127, 152–155, 285–288 và các đoạn 188–193, 466–479; (c) vị trí từng điểm landmark và box face của 4 ảnh landmark, kiểm trên CVAT sau bước pre-label, gồm ảnh LaPa nghiêng.
-Lý do occluded/outside: đặt cho các điểm khuất (ảnh LaPa nghiêng, điểm bên má khuất ở trạng thái `occluded`/`outside` kèm lý do `pose`).
+Đã kiểm tay: (a) box video: 58/135 keyframe được chỉnh thu nhỏ bằng tay, 77 keyframe còn lại lấy trung vị của 58 box đó; (b) các biên trạng thái trên video: frame 124–127, 152–155, 285–288 và các đoạn 188–193, 466–479; (c) vị trí từng điểm landmark và box face của 4 ảnh landmark, kiểm trên CVAT sau bước pre-label (theo báo cáo của annotator).
+Điểm khuất trong export: ảnh LaPa có 2 điểm `occluded` với lý do `pose` (longmaytrai, điểm 0 và 1) và 1 điểm `occluded` chưa có lý do (mattrai, điểm 14), sẽ gán lý do trước khi export lại.
 
 ## 1. Quy trình
 
 1. Tạo task bằng `create-tasks --clips c1 --apply`: task 31 (state, job 37) và task 32 (landmark, job 38).
 2. **Trạng thái video.** Vùng mắt và miệng được đo tự động trên từng frame bằng số điểm tối, phân đoạn theo ngưỡng. Các đoạn biên được kiểm tra bằng ảnh tiếp xúc (frame 124–127, 152–155, 285–288). Track `face_state` gán `role=driver`, `driver_id=drv-g03`.
 3. **Box face của video.** Box do MediaPipe tạo ra lỏng hơn mặt khoảng 4% mỗi cạnh. Annotator chỉnh thu nhỏ box ở 58 keyframe; các box này có độ lệch chuẩn dưới 1 px. 77 keyframe còn lại được gán bằng trung vị của 58 box đã chỉnh.
-4. **Landmark.** Mỗi ảnh có 1 box `face` và 7 skeleton cùng group, tổng 50 điểm mỗi mặt. Điểm lấy từ MediaPipe face_mesh và ánh xạ sang 50 điểm theo định nghĩa cụm trong guideline §4.3. Với ảnh LaPa, 2 điểm 0 và 1 đặt `occluded`, lý do `pose`.
+4. **Landmark.** Mỗi ảnh có 1 box `face` và 7 skeleton cùng group, tổng 50 điểm mỗi mặt. Điểm lấy từ MediaPipe face_mesh và ánh xạ sang 50 điểm theo định nghĩa cụm trong guideline §4.3. Với ảnh LaPa, 2 điểm 0 và 1 của longmaytrai đặt `occluded`, lý do `pose`; điểm 14 của mattrai đặt `occluded` (chưa có lý do, xem mục 7).
 5. **Kiểm tra nội bộ.** `export` → `normalize` → `check`.
 6. **Làm sạch.** Nội dung `<owner>` và `<assignee>` trong `annotations.xml` của cả 2 ZIP được xóa. Đã kiểm tra lại: không còn email hoặc username.
 
@@ -50,6 +50,14 @@ Flag duy nhất là `EVENT_DURATION` của `eyes_closed` ở frame 466–479 (14
 - Reviewer chưa chuyển flag; `qc/review_log.csv` chưa có dữ liệu cho c1.
 - Bản after chưa có, đang chờ phân xử.
 - Phân xử c1 với bản overlap `-r2` chưa thực hiện.
+
+## 7. Lượt after (exports/after)
+
+- Job 37 có hai track `face_state`: một track `manual` (136 keyframe) và một track `auto` (135 keyframe). Export gây lỗi `MULTIPLE_DRIVER`, nên đã xóa track `manual` và giữ track `auto`. Bản sao lưu cả hai track được lưu tại `work/job37_both_tracks_backup.json`.
+- Export after: trạng thái 480 frame, event 2, `unknown` 2 (frame 188–193), 0 khác với before.
+- Landmark: 200 điểm, 4 mặt. Tọa độ và visibility của tất cả điểm trùng với export before.
+- Kết quả `check`: 0 blocker, 0 error, 1 review (`EVENT_DURATION` eyes_closed 466–479, không sửa theo quyết định của lượt này).
+- Việc còn lại: gán lý do cho điểm 14 của mattrai trên ảnh LaPa (`visibility_reason`), rồi export lại.
 
 ## 6. Lệnh chạy lại
 
