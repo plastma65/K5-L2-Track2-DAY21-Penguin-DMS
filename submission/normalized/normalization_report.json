@@ -1,0 +1,200 @@
+{
+  "clips": {
+    "g03-c1": {
+      "frames": 480,
+      "observed": 480,
+      "exports": [
+        "day21-g03-state-g03-c1.zip!annotations.xml"
+      ],
+      "task_id": 31,
+      "segments": [
+        [
+          32,
+          0,
+          479
+        ]
+      ],
+      "driver_id": "drv-g03",
+      "modality": "synthetic_rgb",
+      "scenario_tags": "fatigue"
+    },
+    "g03-c2": {
+      "frames": 480,
+      "observed": 469,
+      "exports": [
+        "day21-g03-state-g03-c2.zip!annotations.xml"
+      ],
+      "task_id": 61,
+      "segments": [
+        [
+          56,
+          0,
+          479
+        ]
+      ],
+      "driver_id": "drv-g03",
+      "modality": "simulated_gray",
+      "scenario_tags": "distraction"
+    },
+    "g03-c3": {
+      "frames": 480,
+      "observed": 480,
+      "exports": [
+        "day21-g03-state-g03-c3.zip!annotations.xml"
+      ],
+      "task_id": 45,
+      "segments": [
+        [
+          45,
+          0,
+          479
+        ]
+      ],
+      "driver_id": "drv-g03",
+      "modality": "synthetic_rgb",
+      "scenario_tags": "occlusion"
+    }
+  },
+  "image_tasks": [
+    {
+      "source": "day21-g03-landmark-g03-c1.zip!annotations.xml",
+      "task_id": 32,
+      "job_id": null,
+      "segments": [
+        [
+          33,
+          0,
+          3
+        ]
+      ],
+      "images": 4
+    },
+    {
+      "source": "day21-g03-landmark-g03-c2.zip!annotations.xml",
+      "task_id": 62,
+      "job_id": null,
+      "segments": [
+        [
+          57,
+          0,
+          3
+        ]
+      ],
+      "images": 4
+    },
+    {
+      "source": "day21-g03-landmark-g03-c3.zip!annotations.xml",
+      "task_id": 46,
+      "job_id": null,
+      "segments": [
+        [
+          46,
+          0,
+          3
+        ]
+      ],
+      "images": 4
+    }
+  ],
+  "tool": "dms_lab 1.1.0",
+  "guideline_version": "dms-lab-v1.1",
+  "config": "C:\\Users\\lenovo\\Desktop\\AI20KTHUCCHIEN\\K5-L2-Track2-DAY21-Penguin-DMS\\config\\lab.yaml",
+  "schema_sha256": {
+    "taxonomy": "8479d7c145e683ff9c68848854a6c9dd02a03fb5d264261198bdc99b91d89ae4",
+    "skeleton": "30bd53afe26e0d5a561c78eadfc644ae2260d55d114206274db8500d66629d52"
+  },
+  "manifest_dir": "C:\\Users\\lenovo\\Desktop\\AI20KTHUCCHIEN\\K5-L2-Track2-DAY21-Penguin-DMS\\data\\manifests",
+  "manifest_sha256": {
+    "clips.csv": "1cd8a9d3deb2aafb4f824fced733ccd016876136869fb5a1b53158a1823c6c28",
+    "frame_map.csv": "3a75cccde1faedfcc37ba734b8c36772262c42b69620cdced7b82a8bae9e4e04",
+    "assignments.csv": "32ae0343a4f0603e54a2b59631b8a7f053885a7b36ef8f39e0827d95a8405959"
+  },
+  "inputs": [
+    {
+      "source": "day21-g03-landmark-g03-c1.zip!annotations.xml",
+      "sha256": "a86a815eae881554b0a52b7a5c98d514c87f07203f8d3c02b6875b08cf0c0be1",
+      "kind": "images",
+      "task_id": 32,
+      "job_id": null,
+      "task_name": "day21-g03-landmark-g03-c1",
+      "frames": [
+        0,
+        3
+      ]
+    },
+    {
+      "source": "day21-g03-landmark-g03-c2.zip!annotations.xml",
+      "sha256": "56e186f0d7d7db53b1bd6fc81ed0263457cf1029b0e4cc7c69dd1375b2b90215",
+      "kind": "images",
+      "task_id": 62,
+      "job_id": null,
+      "task_name": "day21-g03-landmark-g03-c2",
+      "frames": [
+        0,
+        3
+      ]
+    },
+    {
+      "source": "day21-g03-landmark-g03-c3.zip!annotations.xml",
+      "sha256": "6019b02ea57053b9d7cc2f5015c6c114e49d5d464a779b530b94911818aec0b2",
+      "kind": "images",
+      "task_id": 46,
+      "job_id": null,
+      "task_name": "day21-g03-landmark-g03-c3",
+      "frames": [
+        0,
+        3
+      ]
+    },
+    {
+      "source": "day21-g03-state-g03-c1.zip!annotations.xml",
+      "sha256": "1cee18bdae42508178ab09ed60ff1621d783d9eb67c79bff07d9dc1d52266fc9",
+      "kind": "video",
+      "task_id": 31,
+      "job_id": null,
+      "task_name": "day21-g03-state-g03-c1",
+      "frames": [
+        0,
+        479
+      ]
+    },
+    {
+      "source": "day21-g03-state-g03-c2.zip!annotations.xml",
+      "sha256": "970834b21bd5109898def40346a157fe50df3230b9fe5df7575eb470f6d9ce02",
+      "kind": "video",
+      "task_id": 61,
+      "job_id": null,
+      "task_name": "day21-g03-state-g03-c2",
+      "frames": [
+        0,
+        479
+      ]
+    },
+    {
+      "source": "day21-g03-state-g03-c3.zip!annotations.xml",
+      "sha256": "51290467e29a4ab2401ff56ce000e45bb5679300da04ca86b10f9a934c5e58ee",
+      "kind": "video",
+      "task_id": 45,
+      "job_id": null,
+      "task_name": "day21-g03-state-g03-c3",
+      "frames": [
+        0,
+        479
+      ]
+    }
+  ],
+  "counts": {
+    "states": 1440,
+    "events": 5,
+    "unknown": 17,
+    "landmarks": 600,
+    "faces": 12
+  },
+  "issues": [],
+  "blocked": false,
+  "raw_exports_modified": false,
+  "not_exported": {
+    "clips": [],
+    "images": []
+  }
+}

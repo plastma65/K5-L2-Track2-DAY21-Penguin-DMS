@@ -1,0 +1,17 @@
+# QC lượt after (sau khi sửa). Reviewer: Thinh. Nguồn: reports/after (c1 + c2 bản sửa của Hạnh); c3 không có lỗi confirmed nên giữ nguyên.
+# Cùng mẫu, cùng luật, cùng manifest với lượt before.
+layers:
+  - name: A_state_frames
+    sample_n: 1429           # state_frames_visible c1+c2+c3 (report.html gộp của lead)
+    confirmed_errors: 0
+  - name: A_landmark_points
+    sample_n: 600            # landmark_points 12 mặt x 50 điểm
+    confirmed_errors: 0      # BAD_GROUP và face_uid c2 đã fixed (reports/after không còn BAD_GROUP; face_uid=g03-c2r-drv)
+    systemic: false
+  - name: B_events
+    sample_n: 5              # events c1+c2+c3 (3 confirmed + 2 pending)
+    confirmed_errors: 0      # còn 1 flag EVENT_DURATION c1 = false_positive (pending ở biên clip)
+    critical_unresolved: 0
+permission_ok: true
+reference_ok: true
+review_complete: true

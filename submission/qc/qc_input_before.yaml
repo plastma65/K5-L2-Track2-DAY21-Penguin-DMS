@@ -1,0 +1,18 @@
+# QC lượt before (lần gán 1). Reviewer: Thinh. Nguồn: report.html gộp lượt before của lead (c1+c2+c3, 7 flag) + 1 lỗi tay face_uid c2r.
+# Đếm theo LỖI GỐC, mỗi tầng riêng, không cộng mẫu số (STUDENT_LAB §5, mục 7.2 slide).
+# sample_n lấy từ "Units checked" trong report.html gộp của lead (3 clip).
+layers:
+  - name: A_state_frames
+    sample_n: 1429           # state_frames_visible c1+c2+c3 (report.html gộp của lead)
+    confirmed_errors: 0      # không có flag state nào được xác nhận
+  - name: A_landmark_points
+    sample_n: 600            # landmark_points 12 mặt x 50 điểm
+    confirmed_errors: 2      # lỗi gốc 1: BAD_GROUP cả 4 ảnh c2 (4 flag); lỗi gốc 2: face_uid sai ảnh LaPa c2r (dòng tay)
+    systemic: true           # BAD_GROUP lặp ở 100% ảnh landmark c2: lỗi quy trình (không Group), không phải lỗi lẻ
+  - name: B_events
+    sample_n: 5              # events c1+c2+c3 (3 confirmed + 2 pending)
+    confirmed_errors: 0      # EVENT_DURATION c1 466-479 và c3 472-479: false_positive (pending đúng guideline)
+    critical_unresolved: 0
+permission_ok: true          # synthetic CC0 + LaPa giấy phép giảng dạy (data/manifests/clips.csv)
+reference_ok: true           # đã phân xử bất đồng c1 vs c1-r2 (qc/adjudication_c1.md)
+review_complete: true        # mọi flag trong qc/review_log.csv đều có status/decision/evidence_ref
