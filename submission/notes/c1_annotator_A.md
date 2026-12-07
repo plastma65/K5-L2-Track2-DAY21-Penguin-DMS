@@ -2,6 +2,12 @@
 
 Người thực hiện: doantunglam (Annotator A). Phạm vi: clip `g03-c1` (video 480 frame, 30 fps, tổng hợp), 3 ảnh landmark tổng hợp và 1 ảnh LaPa của c1. Guideline dms-lab-v1.1. Môi trường: CVAT 2.81.0 local (lab thử trên 2.75), dms_lab từ repo nhóm, Python 3.12, FFmpeg 9.1, MediaPipe 0.10.21.
 
+## 0. Nguồn nhãn
+
+Pre-label tự động (local): MediaPipe face_mesh tạo box face mỗi frame và 478 điểm, sau đó ánh xạ sang 50 điểm theo định nghĩa guideline §4.3. Trạng thái mắt, miệng và event do script đo ngưỡng tối trên vùng mắt và miệng, rồi gán theo guideline.
+Đã kiểm tay: (a) box video: 58/135 keyframe được chỉnh thu nhỏ bằng tay, 77 keyframe còn lại lấy trung vị của 58 box đó; (b) các biên trạng thái trên video: frame 124–127, 152–155, 285–288 và các đoạn 188–193, 466–479.
+Chưa kiểm tay: vị trí từng điểm landmark, box face của 4 ảnh landmark, lý do occluded/outside (chỉ đặt cho 2 điểm trên ảnh LaPa).
+
 ## 1. Quy trình
 
 1. Tạo task bằng `create-tasks --clips c1 --apply`: task 31 (state, job 37) và task 32 (landmark, job 38).
