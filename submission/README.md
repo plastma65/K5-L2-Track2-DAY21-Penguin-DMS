@@ -79,10 +79,10 @@ Không làm bonus.
 
 | Thành viên | Vai | Đóng góp |
 |---|---|---|
-| plastma65 | Lead, Annotator C, Data engineer / QC | Gán c3 (video 480 frame + 4 ảnh landmark, gồm ảnh LaPa há miệng); gom ZIP, chạy `normalize` / `check` / `compare` / `qc`; gom `submission/`, nộp bài. |
-| doantunglam | Annotator A, Report | Gán c1 (video 480 frame + 4 ảnh landmark, gồm ảnh LaPa mặt nghiêng), sửa lượt after, ghi chú `notes/c1_annotator_A.md`. |
-| duchanhdev | Annotator B | Gán c2 (video 480 frame + 4 ảnh landmark, gồm ảnh LaPa), sửa Group và face_uid ở lượt after. |
-| hung096849 | Annotator độc lập c1 | Gán độc lập c1-r2 (video + 3 ảnh tổng hợp) làm phần chung để đo đồng thuận. |
-| thinhnguyen83205 | Reviewer / adjudicator | Review 7 flag + 1 lỗi tay, xác nhận bản sửa c2, phân xử c1 vs c1-r2, lập phiếu QC, quyết định before Rework (batch) → after Release. |
+| plastma65 (Trần Tuấn Anh) | Lead, Annotator C, Data engineer / QC | Gán c3 (video 480 frame + 4 ảnh landmark, gồm ảnh LaPa há miệng); gom ZIP, chạy `normalize` / `check` / `compare` / `qc`; gom `submission/`, nộp bài. |
+| doantunglam (Doãn Tùng Lâm) | Annotator A, Report | Gán c1 (video 480 frame + 4 ảnh landmark, gồm ảnh LaPa mặt nghiêng), sửa lượt after, ghi chú `notes/c1_annotator_A.md`. |
+| duchanhdev (Nguyễn Đức Hạnh) | Annotator B | Gán c2 (video 480 frame + 4 ảnh landmark, gồm ảnh LaPa), sửa Group và face_uid ở lượt after. |
+| hung096849 (Hoàng Mạnh Hùng) | Annotator độc lập c1 | Gán độc lập c1-r2 (video + 3 ảnh tổng hợp) làm phần chung để đo đồng thuận. |
+| thinhnguyen83205 (Nguyễn Tiến Thịnh) | Reviewer / adjudicator | Review 7 flag + 1 lỗi tay, xác nhận bản sửa c2, phân xử c1 vs c1-r2, lập phiếu QC, quyết định before Rework (batch) → after Release. |
 
 Mỗi thành viên tự xác nhận dòng của mình trước khi nộp.
